@@ -12,10 +12,16 @@ export default defineConfig({
   plugins: [
     react(),
     generouted(),
-    cloudflare(),
+    // Applies the app's static headers and redirects in local runs too.
+    cloudflare({ experimental: { headersAndRedirectsDevModeSupport: true } }),
     deepspaceBuild({ appDir: fileURLToPath(new URL('.', import.meta.url)) }),
   ],
   resolve: {
     dedupe: ['react', 'react-dom', 'better-auth'],
+  },
+  optimizeDeps: {
+    // Client components only, so worker modules (actions, cron) stay out.
+    // Dev-only; `vite build` ignores optimizeDeps.
+    entries: ['./index.html', './src/**/*.tsx'],
   },
 })

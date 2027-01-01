@@ -38,7 +38,7 @@ function Shell() {
   return (
     // data-testid="app-root" is the canonical "app shell mounted" hook
     // every test relies on. Don't rename without updating templates/tests.
-    <div data-testid="app-root" className="flex h-screen flex-col bg-background overflow-hidden">
+    <div data-testid="app-root" className="flex h-dvh flex-col bg-background overflow-hidden">
       {!fullscreen && <Navigation />}
       <main className={fullscreen ? 'flex-1 overflow-hidden min-h-0' : 'flex-1 overflow-y-auto min-h-0'}>
         <Suspense
@@ -59,7 +59,7 @@ function AuthBoot({ children }: { children: ReactNode }) {
 
   if (!isLoaded) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-background text-muted-foreground">
+      <div className="flex items-center justify-center min-h-dvh bg-background text-muted-foreground">
         Loading...
       </div>
     )

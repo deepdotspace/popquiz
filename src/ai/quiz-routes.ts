@@ -113,7 +113,7 @@ Rules:
     try {
       const result = await generateText({
         model: ai(MODEL),
-        system: systemPrompt,
+        instructions: systemPrompt,
         prompt: userPrompt,
       })
       raw = result.text
